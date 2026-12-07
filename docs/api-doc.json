@@ -12031,7 +12031,7 @@
 										"auth": {
 											"type": "noauth"
 										},
-										"method": "GET",
+										"method": "POST",
 										"header": [],
 										"url": {
 											"raw": "{{baseUrl}}/cas/companies/:companyId/contacts",
