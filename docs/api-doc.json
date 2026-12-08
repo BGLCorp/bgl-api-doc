@@ -19506,6 +19506,78 @@
 					],
 					"id": "cd4859fc-ddb0-49a4-a7a1-cc0d38818610",
 					"description": "This section contains the resources to request and verify identification via BGLiD.\n\nIf you are interested in utilising this service, please contact the BGL team at [api@bglcorp.com.au](https://mailto:api@bglcorp.com.au)"
+				},
+				{
+					"name": "Supported Data Feeds For a Fund",
+					"id": "1005bc24-2dc4-4f71-b8a3-a56985aa485f",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "bearer {{token}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/sf/funds/:fundId/supportedUnsupportedDataFeeds",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"sf",
+								"funds",
+								":fundId",
+								"supportedUnsupportedDataFeeds"
+							],
+							"variable": [
+								{
+									"key": "fundId",
+									"value": "{{fundId}}"
+								}
+							]
+						},
+						"description": "This endpoint returns the bank account data feeds, share data feed type and wrap feeds for a fund. It also shows which bank feeds are supported by BGL, but not yet set up.\n\n### API Scopes\n\nThe following [API scopes](https://docs.api.bgl360.com.au/#9ef9e817-5fba-4a36-908c-eeee71c2a357) can access this resource\n\n- audit\n    \n- smsf_partner\n    \n- bgl_partner\n    \n\n### Response Body\n\n| Field | Mandatory | Data Type | Comments |\n| --- | --- | --- | --- |\n| firmName | Yes | String |  |\n| fundId | Yes | String |  |\n| fundName | Yes | String |  |\n| supportedUnsupportedDataFeeds | Yes | Object | See table below |\n\n### supportedUnsupportedDataFeeds\n\n| Field | Mandatory | Data Type | Comments |\n| --- | --- | --- | --- |\n| bankAccount | Yes | Array of Object | See table below |\n| shareData | Yes | String (enum) | Values:  <br>null,  <br>\"RegistryDataOnly\",  <br>\"ContractNotesOnly\",  <br>\"BGLSharePack\" (both Registry and ContractNotes in-use) |\n| wrapFeed | Yes | Array of String | \"AdviserNET - Asgard\" |\n\n### bankAccount\n\n| Field | Mandatory | Data Type | Comments |\n| --- | --- | --- | --- |\n| accountSummary | Yes | Object | See table below |\n\n### accountSummary\n\n| Field | Mandatory | Data Type | Comments |\n| --- | --- | --- | --- |\n| id | Yes | Number |  |\n| name | Yes | String |  |\n| code | Yes | String | \"CBA10120341\" |\n| pcode | Yes | String | \"60400\" |\n| accountType | Yes | String (enum) | \"AssetBank\" |\n| bsb | No | String | \"063549\" |\n| accountNumber | No | String | \"10120341\" |\n| dataFeed | Yes | String | Displays if a bank feed is supported.  <br>e.g. \"Yes - BGL Open Banking\" |\n| provider | Yes | String (enum) | \"BGLOpenBankingSkript\" or \"NoneManuallyInputOrImport\" |"
+					},
+					"response": [
+						{
+							"id": "abde5178-3a4e-4c2c-b658-9cbe6a8b3fdc",
+							"name": "Supported and Unsupported Data Feeds For a Fund",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "bearer {{token}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/sf/funds/:fundId/supportedUnsupportedDataFeeds",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"sf",
+										"funds",
+										":fundId",
+										"supportedUnsupportedDataFeeds"
+									],
+									"variable": [
+										{
+											"key": "fundId",
+											"value": "{{fundId}}"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": null,
+							"cookie": [],
+							"responseTime": null,
+							"body": "{\n    \"firmName\": \"Brad's Accounting Firm\",\n    \"fundId\": \"8aefcdf98d99c44f018d9a82a1a8000a\",\n    \"fundName\": \"The Money Making Fund\",\n    \"supportedUnsupportedDataFeeds\": {\n        \"bankAccount\": [\n            {\n                \"accountSummary\": {\n                    \"accountNumber\": \"10120341\",\n                    \"accountType\": \"AssetBank\",\n                    \"bsb\": \"063549\",\n                    \"code\": \"CBA10120341\",\n                    \"dataFeed\": \"Yes - BGL Open Banking/BGL Bank Data\",\n                    \"id\": 156172497,\n                    \"name\": \"CBA\",\n                    \"pcode\": \"60400\",\n                    \"provider\": \"NoneManuallyInputOrImport\"\n                }\n            },\n            {\n                \"accountSummary\": {\n                    \"accountNumber\": \"168118116\",\n                    \"accountType\": \"AssetBank\",\n                    \"bsb\": \"484799\",\n                    \"code\": \"MET168118116\",\n                    \"dataFeed\": \"Yes - BGL Open Banking\",\n                    \"id\": 161725309,\n                    \"name\": \"Bradley Wilkinson Suncorp1\",\n                    \"pcode\": \"60400\",\n                    \"provider\": \"BGLOpenBankingSkript\"\n                }\n            }\n        ],\n        \"shareData\": \"RegistryDataOnly\",\n        \"wrapFeed\": [\n            \"AdviserNET - Asgard\",\n            \"CommSec\"\n        ]\n    }\n}"
+						}
+					]
 				}
 			],
 			"id": "b64f686b-0568-4c9a-b3ba-b4836c194a32"
