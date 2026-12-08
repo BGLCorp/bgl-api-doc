@@ -19508,7 +19508,7 @@
 					"description": "This section contains the resources to request and verify identification via BGLiD.\n\nIf you are interested in utilising this service, please contact the BGL team at [api@bglcorp.com.au](https://mailto:api@bglcorp.com.au)"
 				},
 				{
-					"name": "Supported Data Feeds For a Fund",
+					"name": "Supported Data Feeds",
 					"id": "1005bc24-2dc4-4f71-b8a3-a56985aa485f",
 					"request": {
 						"method": "GET",
@@ -19541,7 +19541,7 @@
 					"response": [
 						{
 							"id": "abde5178-3a4e-4c2c-b658-9cbe6a8b3fdc",
-							"name": "Supported and Unsupported Data Feeds For a Fund",
+							"name": "Supported Data Feeds",
 							"originalRequest": {
 								"method": "GET",
 								"header": [
